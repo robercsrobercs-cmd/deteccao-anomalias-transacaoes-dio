@@ -9,9 +9,9 @@ Com apenas 0,17% de fraudes, um modelo ingênuo que classifique todas as transa�
 - **F1-Score:** Média harmônica entre Precisão e Recall.
 
 ## 2. Preparação dos Dados
-- **Amount_log:** Aplicamos transformação logarítmica (`np.log1p`) nos valores de transação para mitigar o impacto de outliers gigantes.
-- **Escalonamento:** Padronizamos as features usando `StandardScaler` de forma segura dentro de um `Pipeline`.
-- **Divisão Estratificada:** Usamos `stratify=y` na divisão de treino/teste para assegurar a exata proporção de 0,17% de fraudes em ambos os conjuntos.
+- **Amount_log:** Foi aplicado transformação logarítmica (`np.log1p`) nos valores de transação para mitigar o impacto de outliers gigantes.
+- **Escalonamento:** Padronizei as features usando `StandardScaler` de forma segura dentro de um `Pipeline`.
+- **Divisão Estratificada:** Usei `stratify=y` na divisão de treino/teste para assegurar a exata proporção de 0,17% de fraudes em ambos os conjuntos.
 
 ## 3. Comparação de Modelos (Limiar 0.5)
 1. **Regressão Logística (Baseline):** Recall altíssimo (92%), mas Precisão irrisória (6%), gerando falsos positivos demais.
@@ -19,9 +19,9 @@ Com apenas 0,17% de fraudes, um modelo ingênuo que classifique todas as transa�
 3. **XGBoost:** Excelente equilíbrio natural com Recall de 83% e Precisão de 87%.
 
 ## 4. Otimização de Hiperparâmetros e Limiar de Decisão
-- Rodamos uma busca com `GridSearchCV` focado em otimizar o **Recall** do Random Forest.
-- Ajustamos o limiar de decisão de **0.5 para 0.3**. Com isso, elevamos o Recall do melhor estimador de **83% para 89%**.
-- *Justificativa de negócio:* Reduzir o limiar de 0.5 para 0.3 aumenta levemente os falsos alarmes, mas garante que pegamos **89% de todas as fraudes**, o que minimiza muito o prejuízo financeiro direto.
+- Rodei uma busca com `GridSearchCV` focado em otimizar o **Recall** do Random Forest.
+- Ajustei o limiar de decisão de **0.5 para 0.3**. Com isso, foi elevado o Recall do melhor estimador de **83% para 89%**.
+- *Justificativa de negócio:* Reduzir o limiar de 0.5 para 0.3 aumenta levemente os falsos alarmes, mas garante que se pegue **89% de todas as fraudes**, o que minimiza muito o prejuízo financeiro direto.
 
 ## 5. Explicabilidade (SHAP)
 A análise global com o SHAP demonstrou que as features **V14**, **V4** e **V12** são as mais críticas para a decisão do modelo. Valores muito baixos de V14 e V12 indicam forte propensão a fraude.
